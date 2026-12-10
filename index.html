@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fudayl'ın Yapacakları</title>
+
+  <!-- iPhone Ana Ekrana Ekleme (PWA) Ayarları -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fudayl'ın Yapacakları" />
+  <meta id="meta-theme-color" name="theme-color" content="#FAF8F5" />
+
+  <style>
+    /* =====================================================================
+       1. TEMEL SIFIRLAMA VE RENK PALETLERİ (AÇIK & YUMUŞAK KOYU GRİ MOD)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-muted: #F3EFEA;
+      --bg-hover: #EFEAE2;
+      --bg-input: #FAF8F5;
+      --bg-input-focus: #FFFFFF;
+
+      --border-soft: #E5DFD7;
+      --border-input: #D6CFC5;
+      --border-strong: #1C1917;
+
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-faint: #78716C;
+      --text-placeholder: #A8A29E;
+
+      --btn-primary-bg: #1C1917;
+      --btn-primary-hover: #292524;
+      --btn-primary-text: #FFFFFF;
+      --btn-secondary-bg: #EDE8E0;
+      --btn-secondary-hover: #E2DBD0;
+
+      /* Hatırlatıcı */
+      --rem-on-bg: #FEF3C7;
+      --rem-on-border: #F59E0B;
+      --rem-on-text: #78350F;
+      --rem-off-bg: #F3EFEA;
+      --rem-off-border: #D6CFC5;
+      --rem-off-text: #57534E;
+
+      /* Uyarı Bandı */
+      --banner-bg: #FEF3C7;
+      --banner-border: #F59E0B;
+      --banner-text: #78350F;
+
+      /* Tamamlanan Yeşil Kutu */
+      --done-main: #10B981;
+      --done-bg: #DCFCE7;
+      --done-border: #4ADE80;
+      --done-text: #14532D;
+      --done-check: #16A34A;
+      --done-pill: #BBF7D0;
+
+      /* 6 Renkli Komple Kutucuk Paleti (Açık Tema) */
+      --urgent-main: #EF4444;
+      --urgent-bg: #FEE2E2;
+      --urgent-border: #FCA5A5;
+      --urgent-text: #7F1D1D;
+      --urgent-pill: #FECACA;
+
+      --high-main: #F59E0B;
+      --high-bg: #FEF3C7;
+      --high-border: #FCD34D;
+      --high-text: #78350F;
+      --high-pill: #FDE68A;
+
+      --turquoise-main: #0D9488;
+      --turquoise-bg: #CCFBF1;
+      --turquoise-border: #5EEAD4;
+      --turquoise-text: #115E59;
+      --turquoise-pill: #99F6E4;
+
+      --normal-main: #3B82F6;
+      --normal-bg: #DBEAFE;
+      --normal-border: #93C5FD;
+      --normal-text: #1E3A8A;
+      --normal-pill: #BFDBFE;
+
+      --low-main: #22C55E;
+      --low-bg: #DCFCE7;
+      --low-border: #86EFAC;
+      --low-text: #14532D;
+      --low-pill: #BBF7D0;
+
+      --none-main: #64748B;
+      --none-bg: #F1F5F9;
+      --none-border: #CBD5E1;
+      --none-text: #1E293B;
+      --none-pill: #E2E8F0;
+    }
+
+    /* Koyu Mod: Zifiri siyah değil, yumuşak antrasit/koyu gri (#1e232a / #282e37) */
+    html[data-theme="dark"] {
+      --bg-paper: #1e232a;
+      --bg-card: #282e37;
+      --bg-muted: #313843;
+      --bg-hover: #3a4250;
+      --bg-input: #232831;
+      --bg-input-focus: #2c333d;
+
+      --border-soft: #3b4351;
+      --border-input: #4a5364;
+      --border-strong: #d5dce6;
+
+      --text-main: #f3f5f8;
+      --text-sub: #c3cad4;
+      --text-faint: #9aa3b2;
+      --text-placeholder: #8892a2;
+
+      --btn-primary-bg: #f3f5f8;
+      --btn-primary-hover: #dfe4ec;
+      --btn-primary-text: #1e232a;
+      --btn-secondary-bg: #313843;
+      --btn-secondary-hover: #3c4552;
+
+      --rem-on-bg: #45351a;
+      --rem-on-border: #f59e0b;
+      --rem-on-text: #fef3c7;
+      --rem-off-bg: #313843;
+      --rem-off-border: #4a5364;
+      --rem-off-text: #c3cad4;
+
+      --banner-bg: #45351a;
+      --banner-border: #f59e0b;
+      --banner-text: #fef3c7;
+
+      /* Tamamlanan Yeşil Kutu (Koyu Mod) */
+      --done-main: #34d399;
+      --done-bg: #1c3d33;
+      --done-border: #34d399;
+      --done-text: #ecfdf5;
+      --done-check: #10b981;
+      --done-pill: #245143;
+
+      /* 6 Renkli Komple Kutucuk Paleti (Koyu Mod - Yüksek Kontrast) */
+      --urgent-main: #f87171;
+      --urgent-bg: #462429;
+      --urgent-border: #f87171;
+      --urgent-text: #fff1f2;
+      --urgent-pill: #5e2f36;
+
+      --high-main: #fbbf24;
+      --high-bg: #45351c;
+      --high-border: #fbbf24;
+      --high-text: #fffbeb;
+      --high-pill: #5e4723;
+
+      --turquoise-main: #2dd4bf;
+      --turquoise-bg: #183d3b;
+      --turquoise-border: #2dd4bf;
+      --turquoise-text: #f0fdfa;
+      --turquoise-pill: #21524f;
+
+      --normal-main: #60a5fa;
+      --normal-bg: #213550;
+      --normal-border: #60a5fa;
+      --normal-text: #eff6ff;
+      --normal-pill: #2b466a;
+
+      --low-main: #4ade80;
+      --low-bg: #1d3e2c;
+      --low-border: #4ade80;
+      --low-text: #f0fdf4;
+      --low-pill: #27533b;
+
+      --none-main: #cbd5e1;
+      --none-bg: #313843;
+      --none-border: #64748b;
+      --none-text: #f8fafc;
+      --none-pill: #3f4856;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tap-btn {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .tap-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =====================================================================
+       2. ANA KONTEYNER VE MİNİMAL ÜST ÇUBUK
+       ===================================================================== */
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-group {
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .app-meta {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .icon-nav-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-input);
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       3. TEK SATIRLIK MİNİMAL HATIRLATICI ÇUBUĞU
+       ===================================================================== */
+    .reminder-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-card);
+      flex-wrap: wrap;
+    }
+
+    .reminder-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .reminder-toggle {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .reminder-toggle.is-on {
+      background: var(--rem-on-bg);
+      border-color: var(--rem-on-border);
+      color: var(--rem-on-text);
+    }
+
+    .reminder-toggle.is-off {
+      background: var(--rem-off-bg);
+      border-color: var(--rem-off-border);
+      color: var(--rem-off-text);
+    }
+
+    .reminder-select {
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reminder-select:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    .reminder-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* Uyarı Bandı */
+    .alert-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--banner-border);
+      background: var(--banner-bg);
+      color: var(--banner-text);
+    }
+
+    .alert-banner-text {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .alert-close-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: none;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       4. GÖREV YAZMA ALANI VE 6 RENKLİ ÖNCELİK SEÇİCİ
+       ===================================================================== */
+    .composer-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 20px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .task-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-input);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .task-input::placeholder {
+      color: var(--text-placeholder);
+      font-weight: 500;
+    }
+
+    .task-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+      background: var(--bg-input-focus);
+    }
+
+    .add-btn {
+      padding: 0 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 17px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .add-btn:hover {
+      background: var(--btn-primary-hover);
+    }
+
+    .priority-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .priority-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0.86;
+    }
+
+    .priority-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .priority-choice[data-p="urgent"]    { background: var(--urgent-bg);    color: var(--urgent-text);    border-color: var(--urgent-border); }
+    .priority-choice[data-p="high"]      { background: var(--high-bg);      color: var(--high-text);      border-color: var(--high-border); }
+    .priority-choice[data-p="turquoise"] { background: var(--turquoise-bg); color: var(--turquoise-text); border-color: var(--turquoise-border); }
+    .priority-choice[data-p="normal"]    { background: var(--normal-bg);    color: var(--normal-text);    border-color: var(--normal-border); }
+    .priority-choice[data-p="low"]       { background: var(--low-bg);       color: var(--low-text);       border-color: var(--low-border); }
+    .priority-choice[data-p="none"]      { background: var(--none-bg);      color: var(--none-text);      border-color: var(--none-border); }
+
+    .priority-choice.selected {
+      opacity: 1;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       5. GÖREV LİSTESİ VE MİNİMAL KUTUCUK İÇİ NOTLAR
+       ===================================================================== */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-card {
+      border-radius: 15px;
+      border: 1.5px solid var(--border-soft);
+      padding: 13px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .task-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-main-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid currentColor;
+      background: rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .check-box {
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .task-text {
+      font-size: 18.5px;
+      font-weight: 700;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    /* Tamamlanan Görev: Kalın Üstü Çizili + Yumuşak Yeşil Kutu */
+    .task-card.completed {
+      background-color: var(--done-bg) !important;
+      border-color: var(--done-border) !important;
+      color: var(--done-text) !important;
+    }
+
+    .task-card.completed .check-box {
+      background-color: var(--done-check) !important;
+      border-color: var(--done-check) !important;
+      color: #FFFFFF !important;
+    }
+
+    .task-card.completed .task-text {
+      color: var(--done-text) !important;
+      text-decoration: line-through;
+      text-decoration-thickness: 3px;
+      text-decoration-color: var(--done-check);
+    }
+
+    .task-card.completed .priority-tag-btn {
+      background-color: var(--done-pill) !important;
+      border-color: var(--done-border) !important;
+      color: var(--done-text) !important;
+    }
+
+    .task-card.completed .priority-dot {
+      background-color: var(--done-check) !important;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .priority-tag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .delete-task-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.72;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .delete-task-btn:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    /* Minimal Kutucuğa Özel Açılır/Kapanır Notlar */
+    .task-notes-toggle {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px;
+      margin-left: 34px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: inherit;
+      opacity: 0.78;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .task-notes-toggle:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    html[data-theme="dark"] .task-notes-toggle:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .task-notes-drawer {
+      margin-left: 38px;
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .task-subnotes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .task-subnote-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .task-subnote-text {
+      word-break: break-word;
+      flex: 1;
+    }
+
+    .task-subnote-text::before {
+      content: "• ";
+      opacity: 0.65;
+    }
+
+    .task-subnote-del {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      opacity: 0.65;
+      font-size: 17px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .task-subnote-del:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .task-subnote-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .task-subnote-input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 2px;
+      border: none;
+      border-bottom: 1.5px solid currentColor;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .task-subnote-input::placeholder {
+      color: inherit;
+      opacity: 0.55;
+    }
+
+    .task-subnote-input:focus {
+      outline: none;
+    }
+
+    .task-subnote-add-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .task-subnote-add-btn:hover {
+      background: rgba(0, 0, 0, 0.07);
+    }
+
+    /* Boş Liste ve Alt Aksiyon */
+    .empty-box {
+      text-align: center;
+      padding: 36px 16px;
+      border: 1.5px dashed var(--border-input);
+      border-radius: 16px;
+      color: var(--text-sub);
+    }
+
+    .empty-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .empty-sub {
+      font-size: 14px;
+      color: var(--text-faint);
+      margin-top: 4px;
+    }
+
+    .bottom-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .clear-done-btn {
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--btn-secondary-bg);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .clear-done-btn:hover {
+      background: var(--btn-secondary-hover);
+    }
+
+    /* =====================================================================
+       6. SAĞDAN AÇILAN MİNİMAL ÇEKMECELER (GEÇMİŞ & GENEL NOTLAR)
+       ===================================================================== */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .drawer-panel {
+      position: relative;
+      z-index: 101;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: var(--bg-paper);
+      border-left: 1.5px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      animation: slideFromRight 0.18s ease-out;
+    }
+
+    @keyframes slideFromRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .drawer-header {
+      padding: 16px;
+      border-bottom: 1.5px solid var(--border-soft);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .drawer-subtitle {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .drawer-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-footer {
+      padding: 12px 14px;
+      border-top: 1.5px solid var(--border-soft);
+      background: var(--bg-card);
+    }
+
+    .history-day-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .history-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .history-day-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .history-day-stat {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--text-sub);
+    }
+
+    .history-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .history-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-text-done {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    .history-subnotes {
+      margin-top: 4px;
+      padding-left: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .restore-task-btn {
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .scratch-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scratch-textarea {
+      width: 100%;
+      min-height: 84px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-input);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .scratch-textarea:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    .scratch-save-btn {
+      padding: 10px;
+      border-radius: 11px;
+      border: none;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .scratch-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scratch-body {
+      font-size: 15.5px;
+      font-weight: 600;
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    @media (max-width: 520px) {
+      .top-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .top-actions {
+        justify-content: flex-start;
+      }
+      .task-input {
+        font-size: 17px;
+      }
+      .task-text {
+        font-size: 17.5px;
+      }
+      .priority-tag-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Geçmiş Çekmecesi -->
+  <div id="history-overlay" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="history-drawer-title">
+    <div id="history-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="history-drawer-title" class="drawer-title">Geçmiş</h2>
+          <p class="drawer-subtitle">Gün gün eklediğin ve bitirdiğin işler</p>
+        </div>
+        <button id="close-history-btn" type="button" class="drawer-close-btn tap-btn" aria-label="Geçmişi Kapat">×</button>
+      </div>
+      <div id="history-list-container" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <button id="clear-old-history-btn" type="button" class="clear-done-btn tap-btn" style="width: 100%;">
+          Bugünden Önceki Kayıtları Temizle
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Genel Notlar Çekmecesi -->
+  <div id="notes-overlay" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="notes-drawer-title">
+    <div id="notes-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="notes-drawer-title" class="drawer-title">Notlar</h2>
+          <p class="drawer-subtitle">Aklına gelen genel notlar</p>
+        </div>
+        <button id="close-notes-btn" type="button" class="drawer-close-btn tap-btn" aria-label="Notları Kapat">×</button>
+      </div>
+      <div class="drawer-body">
+        <form id="scratch-form" class="scratch-form">
+          <textarea
+            id="scratch-input"
+            class="scratch-textarea"
+            placeholder="Genel bir not yaz..."
+          ></textarea>
+          <button type="submit" class="scratch-save-btn tap-btn">+ Notu Kaydet</button>
+        </form>
+        <div id="scratch-list-container" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Ana Uygulama Ekranı -->
+  <div class="app-container">
+    <!-- 1. Minimal Üst Çubuk: Solda Başlık, Sağda Geçmiş / Notlar / Tema -->
+    <header class="top-header">
+      <div class="title-group">
+        <h1 class="app-title">Fudayl'ın Yapacakları</h1>
+        <div class="app-meta">
+          <span id="today-date-label">Bugün</span>
+          <span>•</span>
+          <span id="remaining-counter">0 iş kaldı</span>
+        </div>
+      </div>
+
+      <nav class="top-actions" aria-label="Üst Menü">
+        <button id="open-history-btn" type="button" class="icon-nav-btn tap-btn">
+          <span>Geçmiş</span>
+        </button>
+        <button id="open-notes-btn" type="button" class="icon-nav-btn tap-btn">
+          <span>Notlar</span>
+          <span id="notes-count-badge" class="mini-badge">0</span>
+        </button>
+        <button id="theme-toggle-btn" type="button" class="icon-nav-btn tap-btn" aria-label="Tema değiştir">
+          <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span id="theme-toggle-label">Koyu</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 3. Tek Satırlık Minimal Hatırlatıcı Çubuğu -->
+    <div class="reminder-bar">
+      <div class="reminder-controls">
+        <button id="reminder-toggle-btn" type="button" class="reminder-toggle is-on tap-btn" aria-pressed="true">
+          <span id="reminder-toggle-text">🔔 Hatırlatıcı Açık</span>
+        </button>
+        <select id="reminder-interval-select" class="reminder-select" aria-label="Hatırlatma aralığı">
+          <option value="60">1 saat</option>
+          <option value="120">2 saat</option>
+          <option value="180">3 saat</option>
+          <option value="240">4 saat</option>
+          <option value="300" selected>5 saat</option>
+          <option value="360">6 saat</option>
+          <option value="480">8 saat</option>
+          <option value="720">12 saat</option>
+          <option value="1440">24 saat</option>
+        </select>
+      </div>
+      <span id="reminder-next-label" class="reminder-status">Sonraki: --:--</span>
+    </div>
+
+    <!-- Periyodik Hatırlatıcı Uyarı Bandı -->
+    <div id="alert-banner" class="alert-banner hidden" role="status" aria-live="assertive">
+      <p id="alert-banner-text" class="alert-banner-text"></p>
+      <button id="alert-close-btn" type="button" class="alert-close-btn tap-btn">Tamam</button>
+    </div>
+
+    <!-- 4. Görev Yazma Kutusu ve 6 Renkli Öncelik Seçici -->
+    <form id="task-form" class="composer-card">
+      <div class="composer-row">
+        <input
+          id="task-input"
+          type="text"
+          class="task-input"
+          autocomplete="off"
+          placeholder="Ne yapacaksın?"
+        />
+        <button type="submit" class="add-btn tap-btn">Ekle</button>
+      </div>
+
+      <div class="priority-bar" role="radiogroup" aria-label="Öncelik rengi">
+        <button type="button" class="priority-choice tap-btn" data-p="urgent" aria-checked="false">
+          <span class="priority-dot" style="background-color: #EF4444;"></span>
+          <span>Acil</span>
+        </button>
+
+        <button type="button" class="priority-choice tap-btn" data-p="high" aria-checked="false">
+          <span class="priority-dot" style="background-color: #F59E0B;"></span>
+          <span>Önemli</span>
+        </button>
+
+        <button type="button" class="priority-choice tap-btn" data-p="turquoise" aria-checked="false">
+          <span class="priority-dot" style="background-color: #14B8A6;"></span>
+          <span>Turkuaz</span>
+        </button>
+
+        <button type="button" class="priority-choice tap-btn selected" data-p="normal" aria-checked="true">
+          <span class="priority-dot" style="background-color: #3B82F6;"></span>
+          <span>Normal</span>
+        </button>
+
+        <button type="button" class="priority-choice tap-btn" data-p="low" aria-checked="false">
+          <span class="priority-dot" style="background-color: #22C55E;"></span>
+          <span>Rahat</span>
+        </button>
+
+        <button type="button" class="priority-choice tap-btn" data-p="none" aria-checked="false">
+          <span class="priority-dot" style="background-color: #64748B;"></span>
+          <span>Sade</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- 5 & 6. Görev Listesi ve Kutucuğa Özel Açılır/Kapanır Notlar -->
+    <main>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <div id="empty-state" class="empty-box hidden">
+        <p class="empty-title">Bugün için liste boş.</p>
+        <p class="empty-sub">Yukarıya yazıp Ekle'ye basabilirsin.</p>
+      </div>
+    </main>
+
+    <div id="bottom-actions" class="bottom-actions hidden">
+      <button id="clear-completed-btn" type="button" class="clear-done-btn tap-btn">
+        Tamamlananları Temizle
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- LocalStorage Anahtarları ---
+      const TASKS_KEY = 'fudayl_minimal_gorevler_v1';
+      const NOTES_KEY = 'fudayl_minimal_notlar_v1';
+      const REMINDER_KEY = 'fudayl_minimal_hatirlatici_v1';
+      const THEME_KEY = 'fudayl_minimal_tema_v1';
+
+      // --- 6 Öncelik Rengi ---
+      const PRIORITY_ORDER = ['urgent', 'high', 'turquoise', 'normal', 'low', 'none'];
+      const PRIORITIES = {
+        urgent: {
+          label: 'Acil',
+          rank: 1,
+          color: 'var(--urgent-main)',
+          bg: 'var(--urgent-bg)',
+          border: 'var(--urgent-border)',
+          text: 'var(--urgent-text)',
+          pillBg: 'var(--urgent-pill)'
+        },
+        high: {
+          label: 'Önemli',
+          rank: 2,
+          color: 'var(--high-main)',
+          bg: 'var(--high-bg)',
+          border: 'var(--high-border)',
+          text: 'var(--high-text)',
+          pillBg: 'var(--high-pill)'
+        },
+        turquoise: {
+          label: 'Turkuaz',
+          rank: 3,
+          color: 'var(--turquoise-main)',
+          bg: 'var(--turquoise-bg)',
+          border: 'var(--turquoise-border)',
+          text: 'var(--turquoise-text)',
+          pillBg: 'var(--turquoise-pill)'
+        },
+        normal: {
+          label: 'Normal',
+          rank: 4,
+          color: 'var(--normal-main)',
+          bg: 'var(--normal-bg)',
+          border: 'var(--normal-border)',
+          text: 'var(--normal-text)',
+          pillBg: 'var(--normal-pill)'
+        },
+        low: {
+          label: 'Rahat',
+          rank: 5,
+          color: 'var(--low-main)',
+          bg: 'var(--low-bg)',
+          border: 'var(--low-border)',
+          text: 'var(--low-text)',
+          pillBg: 'var(--low-pill)'
+        },
+        none: {
+          label: 'Sade',
+          rank: 6,
+          color: 'var(--none-main)',
+          bg: 'var(--none-bg)',
+          border: 'var(--none-border)',
+          text: 'var(--none-text)',
+          pillBg: 'var(--none-pill)'
+        }
+      };
+
+      // --- Uygulama Durumu ---
+      let allTasks = [];
+      let scratchNotes = [];
+      let openTaskNotesIds = new Set();
+      let selectedPriority = 'normal';
+      let currentTheme = 'light';
+      let reminderState = {
+        enabled: true,
+        minutes: 300,
+        nextAt: 0
+      };
+      let tickerId = null;
+
+      // --- DOM Elemanları ---
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeToggleIcon = document.getElementById('theme-toggle-icon');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+      const todayDateLabel = document.getElementById('today-date-label');
+      const remainingCounter = document.getElementById('remaining-counter');
+      const alertBanner = document.getElementById('alert-banner');
+      const alertBannerText = document.getElementById('alert-banner-text');
+      const alertCloseBtn = document.getElementById('alert-close-btn');
+
+      const taskForm = document.getElementById('task-form');
+      const taskInput = document.getElementById('task-input');
+      const priorityButtons = document.querySelectorAll('.priority-choice');
+      const taskListEl = document.getElementById('task-list');
+      const emptyStateEl = document.getElementById('empty-state');
+      const bottomActionsEl = document.getElementById('bottom-actions');
+      const clearCompletedBtn = document.getElementById('clear-completed-btn');
+
+      const openHistoryBtn = document.getElementById('open-history-btn');
+      const closeHistoryBtn = document.getElementById('close-history-btn');
+      const historyOverlay = document.getElementById('history-overlay');
+      const historyBackdrop = document.getElementById('history-backdrop');
+      const historyListContainer = document.getElementById('history-list-container');
+      const clearOldHistoryBtn = document.getElementById('clear-old-history-btn');
+
+      const openNotesBtn = document.getElementById('open-notes-btn');
+      const closeNotesBtn = document.getElementById('close-notes-btn');
+      const notesOverlay = document.getElementById('notes-overlay');
+      const notesBackdrop = document.getElementById('notes-backdrop');
+      const notesCountBadge = document.getElementById('notes-count-badge');
+      const scratchForm = document.getElementById('scratch-form');
+      const scratchInput = document.getElementById('scratch-input');
+      const scratchListContainer = document.getElementById('scratch-list-container');
+
+      const reminderToggleBtn = document.getElementById('reminder-toggle-btn');
+      const reminderToggleText = document.getElementById('reminder-toggle-text');
+      const reminderIntervalSelect = document.getElementById('reminder-interval-select');
+      const reminderNextLabel = document.getElementById('reminder-next-label');
+
+      // --- 2. Tema Yönetimi ---
+      function applyTheme(theme) {
+        currentTheme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        if (currentTheme === 'dark') {
+          themeToggleIcon.textContent = '☀️';
+          themeToggleLabel.textContent = 'Açık';
+          themeToggleBtn.setAttribute('aria-label', 'Açık moda geç');
+          if (metaThemeColor) metaThemeColor.setAttribute('content', '#1e232a');
+        } else {
+          themeToggleIcon.textContent = '🌙';
+          themeToggleLabel.textContent = 'Koyu';
+          themeToggleBtn.setAttribute('aria-label', 'Koyu moda geç');
+          if (metaThemeColor) metaThemeColor.setAttribute('content', '#FAF8F5');
+        }
+      }
+
+      function loadTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved === 'dark' || saved === 'light') {
+            applyTheme(saved);
+            return;
+          }
+        } catch (err) {}
+        applyTheme('light');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem(THEME_KEY, nextTheme);
+        } catch (err) {}
+      });
+
+      // --- Tarih & Saat Yardımcıları ---
+      function getLocalDateKey(dateObj) {
+        const d = dateObj || new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatTurkishDateShort(dateKey) {
+        const todayKey = getLocalDateKey();
+        if (dateKey === todayKey) return 'Bugün';
+        const parts = dateKey.split('-').map(Number);
+        const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+        try {
+          return new Intl.DateTimeFormat('tr-TR', {
+            day: 'numeric',
+            month: 'long',
+            weekday: 'short'
+          }).format(dateObj);
+        } catch (err) {
+          return dateKey;
+        }
+      }
+
+      function formatClock(timestamp) {
+        const d = new Date(timestamp);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function renderHeaderDate() {
+        try {
+          todayDateLabel.textContent = new Intl.DateTimeFormat('tr-TR', {
+            day: 'numeric',
+            month: 'long',
+            weekday: 'long'
+          }).format(new Date());
+        } catch (err) {
+          todayDateLabel.textContent = getLocalDateKey();
+        }
+      }
+
+      function showBanner(msg) {
+        alertBannerText.textContent = msg;
+        alertBanner.classList.remove('hidden');
+      }
+
+      function hideBanner() {
+        alertBanner.classList.add('hidden');
+      }
+
+      alertCloseBtn.addEventListener('click', hideBanner);
+
+      // --- 7. LocalStorage Kalıcılık ---
+      function saveTasks() {
+        try {
+          localStorage.setItem(TASKS_KEY, JSON.stringify(allTasks));
+        } catch (err) {}
+      }
+
+      function loadTasks() {
+        try {
+          const raw = localStorage.getItem(TASKS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              allTasks = parsed.map((t) => ({
+                ...t,
+                notes: Array.isArray(t.notes) ? t.notes : []
+              }));
+              return;
+            }
+          }
+        } catch (err) {}
+
+        const todayKey = getLocalDateKey();
+        allTasks = [
+          {
+            id: Date.now() + 1,
+            dateKey: todayKey,
+            text: 'Suyunu iç ve masanı toparla',
+            priority: 'urgent',
+            completed: false,
+            notes: [
+              { id: Date.now() + 11, text: 'En az 2 bardak su iç' }
+            ]
+          },
+          {
+            id: Date.now() + 2,
+            dateKey: todayKey,
+            text: 'Alttaki "+ Not ekle"ye basıp kutuya özel not ekleyebilirsin',
+            priority: 'turquoise',
+            completed: false,
+            notes: []
+          }
+        ];
+        saveTasks();
+      }
+
+      function saveScratchNotes() {
+        try {
+          localStorage.setItem(NOTES_KEY, JSON.stringify(scratchNotes));
+        } catch (err) {}
+      }
+
+      function loadScratchNotes() {
+        try {
+          const raw = localStorage.getItem(NOTES_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              scratchNotes = parsed;
+              return;
+            }
+          }
+        } catch (err) {}
+        scratchNotes = [];
+        saveScratchNotes();
+      }
+
+      // --- 4. Öncelik Rengi Seçimi ---
+      function setSelectedPriority(pKey) {
+        selectedPriority = PRIORITIES[pKey] ? pKey : 'normal';
+        const activeInfo = PRIORITIES[selectedPriority];
+
+        taskForm.style.borderColor = activeInfo.border;
+        taskInput.style.borderColor = activeInfo.border;
+
+        priorityButtons.forEach((btn) => {
+          const isMatch = btn.dataset.p === selectedPriority;
+          btn.classList.toggle('selected', isMatch);
+          btn.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+        });
+      }
+
+      priorityButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setSelectedPriority(btn.dataset.p);
+          taskInput.focus();
+        });
+      });
+
+      // --- 5 & 6. Bugünün Görev Listesini Oluşturma ---
+      function getTodayTasks() {
+        const todayKey = getLocalDateKey();
+        return allTasks.filter((t) => t.dateKey === todayKey);
+      }
+
+      function renderTodayTasks() {
+        const todayTasks = getTodayTasks();
+        taskListEl.innerHTML = '';
+
+        // Aktifler üstte (öncelik sırasına göre), tamamlananlar altta
+        const sorted = [...todayTasks].sort((a, b) => {
+          if (a.completed !== b.completed) {
+            return Number(a.completed) - Number(b.completed);
+          }
+          const rankA = (PRIORITIES[a.priority] || PRIORITIES.none).rank;
+          const rankB = (PRIORITIES[b.priority] || PRIORITIES.none).rank;
+          if (rankA !== rankB) return rankA - rankB;
+          return b.id - a.id;
+        });
+
+        const remainingCount = todayTasks.filter((t) => !t.completed).length;
+        const completedCount = todayTasks.filter((t) => t.completed).length;
+
+        remainingCounter.textContent = remainingCount === 0
+          ? 'Hepsi tamam'
+          : `${remainingCount} iş kaldı`;
+
+        emptyStateEl.classList.toggle('hidden', todayTasks.length > 0);
+        bottomActionsEl.classList.toggle('hidden', completedCount === 0);
+
+        sorted.forEach((task) => {
+          const pInfo = PRIORITIES[task.priority] || PRIORITIES.none;
+          const taskNotes = Array.isArray(task.notes) ? task.notes : [];
+          const isNotesOpen = openTaskNotesIds.has(task.id);
+
+          const li = document.createElement('li');
+          li.className = `task-card ${task.completed ? 'completed' : ''}`;
+          li.style.backgroundColor = task.completed ? 'var(--done-bg)' : pInfo.bg;
+          li.style.borderColor = task.completed ? 'var(--done-border)' : pInfo.border;
+          li.style.color = task.completed ? 'var(--done-text)' : pInfo.text;
+
+          // Üst satır: Görev başlığı (tıklanınca tamamlanır) + renk etiketi + silme
+          const topRow = document.createElement('div');
+          topRow.className = 'task-top-row';
+
+          const mainArea = document.createElement('div');
+          mainArea.className = 'task-main-area';
+          mainArea.setAttribute('role', 'button');
+          mainArea.setAttribute('tabindex', '0');
+          mainArea.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleTask(task.id);
+          });
+          mainArea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleTask(task.id);
+            }
+          });
+
+          const checkBox = document.createElement('span');
+          checkBox.className = 'check-box';
+          if (task.completed) {
+            checkBox.textContent = '✓';
+          }
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'task-text';
+          textSpan.textContent = task.text;
+
+          mainArea.appendChild(checkBox);
+          mainArea.appendChild(textSpan);
+
+          const actions = document.createElement('div');
+          actions.className = 'task-actions';
+
+          const colorTagBtn = document.createElement('button');
+          colorTagBtn.type = 'button';
+          colorTagBtn.className = 'priority-tag-btn tap-btn';
+          colorTagBtn.title = 'Rengi değiştir';
+          colorTagBtn.style.backgroundColor = task.completed ? 'var(--done-pill)' : pInfo.pillBg;
+          colorTagBtn.style.borderColor = task.completed ? 'var(--done-border)' : pInfo.border;
+          colorTagBtn.style.color = task.completed ? 'var(--done-text)' : pInfo.text;
+
+          const tagDot = document.createElement('span');
+          tagDot.className = 'priority-dot';
+          tagDot.style.width = '9px';
+          tagDot.style.height = '9px';
+          tagDot.style.backgroundColor = task.completed ? 'var(--done-check)' : pInfo.color;
+
+          const tagLabel = document.createElement('span');
+          tagLabel.className = 'priority-tag-label';
+          tagLabel.textContent = pInfo.label;
+
+          colorTagBtn.appendChild(tagDot);
+          colorTagBtn.appendChild(tagLabel);
+          colorTagBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cycleTaskPriority(task.id);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-task-btn tap-btn';
+          delBtn.textContent = '×';
+          delBtn.setAttribute('aria-label', 'Görevi sil');
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteTask(task.id);
+          });
+
+          actions.appendChild(colorTagBtn);
+          actions.appendChild(delBtn);
+
+          topRow.appendChild(mainArea);
+          topRow.appendChild(actions);
+          li.appendChild(topRow);
+
+          // 6. Minimal Kutucuğa Özel Açılır/Kapanır Not Tetikleyicisi
+          const toggleNotesBtn = document.createElement('button');
+          toggleNotesBtn.type = 'button';
+          toggleNotesBtn.className = 'task-notes-toggle tap-btn';
+          toggleNotesBtn.setAttribute('aria-expanded', isNotesOpen ? 'true' : 'false');
+          toggleNotesBtn.textContent = taskNotes.length > 0
+            ? `Notlar (${taskNotes.length}) ${isNotesOpen ? '▴' : '▾'}`
+            : `+ Not ekle ${isNotesOpen ? '▴' : '▾'}`;
+
+          toggleNotesBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleTaskNotesDrawer(task.id);
+          });
+
+          li.appendChild(toggleNotesBtn);
+
+          // Açılan Minimal Not Alanı (Tarih damgası ve ağır kutular yok)
+          if (isNotesOpen) {
+            const notesDrawer = document.createElement('div');
+            notesDrawer.className = 'task-notes-drawer';
+            notesDrawer.addEventListener('click', (e) => e.stopPropagation());
+
+            if (taskNotes.length > 0) {
+              const subList = document.createElement('ul');
+              subList.className = 'task-subnotes-list';
+
+              taskNotes.forEach((subNote) => {
+                const subItem = document.createElement('li');
+                subItem.className = 'task-subnote-item';
+
+                const subText = document.createElement('span');
+                subText.className = 'task-subnote-text';
+                subText.textContent = subNote.text;
+
+                const subDelBtn = document.createElement('button');
+                subDelBtn.type = 'button';
+                subDelBtn.className = 'task-subnote-del tap-btn';
+                subDelBtn.textContent = '×';
+                subDelBtn.setAttribute('aria-label', 'Notu sil');
+                subDelBtn.addEventListener('click', (e) => {
+                  e.stopPropagation();
+                  deleteTaskNote(task.id, subNote.id);
+                });
+
+                subItem.appendChild(subText);
+                subItem.appendChild(subDelBtn);
+                subList.appendChild(subItem);
+              });
+
+              notesDrawer.appendChild(subList);
+            }
+
+            const subForm = document.createElement('form');
+            subForm.className = 'task-subnote-form';
+            subForm.addEventListener('click', (e) => e.stopPropagation());
+
+            const subInput = document.createElement('input');
+            subInput.type = 'text';
+            subInput.className = 'task-subnote-input';
+            subInput.placeholder = 'Kısa not yaz...';
+            subInput.autocomplete = 'off';
+            subInput.setAttribute('data-task-note-input', String(task.id));
+            subInput.addEventListener('click', (e) => e.stopPropagation());
+
+            const subAddBtn = document.createElement('button');
+            subAddBtn.type = 'submit';
+            subAddBtn.className = 'task-subnote-add-btn tap-btn';
+            subAddBtn.textContent = 'Ekle';
+            subAddBtn.addEventListener('click', (e) => e.stopPropagation());
+
+            subForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const val = subInput.value.trim();
+              if (!val) return;
+              addTaskNote(task.id, val);
+            });
+
+            subForm.appendChild(subInput);
+            subForm.appendChild(subAddBtn);
+            notesDrawer.appendChild(subForm);
+
+            li.appendChild(notesDrawer);
+          }
+
+          taskListEl.appendChild(li);
+        });
+      }
+
+      // --- Görev ve Kutucuk İçi Not İşlemleri ---
+      function addTask(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+
+        allTasks.unshift({
+          id: Date.now(),
+          dateKey: getLocalDateKey(),
+          text,
+          priority: selectedPriority,
+          completed: false,
+          notes: []
+        });
+        saveTasks();
+        renderTodayTasks();
+      }
+
+      function toggleTaskNotesDrawer(taskId) {
+        if (openTaskNotesIds.has(taskId)) {
+          openTaskNotesIds.delete(taskId);
+          renderTodayTasks();
+        } else {
+          openTaskNotesIds.add(taskId);
+          renderTodayTasks();
+          const inputEl = document.querySelector(`[data-task-note-input="${taskId}"]`);
+          if (inputEl) setTimeout(() => inputEl.focus(), 20);
+        }
+      }
+
+      function addTaskNote(taskId, noteText) {
+        allTasks = allTasks.map((t) => {
+          if (t.id !== taskId) return t;
+          const existing = Array.isArray(t.notes) ? t.notes : [];
+          return {
+            ...t,
+            notes: [
+              ...existing,
+              {
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                text: noteText
+              }
+            ]
+          };
+        });
+        openTaskNotesIds.add(taskId);
+        saveTasks();
+        renderTodayTasks();
+        const inputEl = document.querySelector(`[data-task-note-input="${taskId}"]`);
+        if (inputEl) setTimeout(() => inputEl.focus(), 20);
+      }
+
+      function deleteTaskNote(taskId, noteId) {
+        allTasks = allTasks.map((t) => {
+          if (t.id !== taskId) return t;
+          const existing = Array.isArray(t.notes) ? t.notes : [];
+          return {
+            ...t,
+            notes: existing.filter((n) => n.id !== noteId)
+          };
+        });
+        saveTasks();
+        renderTodayTasks();
+      }
+
+      function toggleTask(id) {
+        allTasks = allTasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
+        saveTasks();
+        renderTodayTasks();
+      }
+
+      function cycleTaskPriority(id) {
+        allTasks = allTasks.map((t) => {
+          if (t.id !== id) return t;
+          const idx = PRIORITY_ORDER.indexOf(t.priority || 'none');
+          const next = PRIORITY_ORDER[(idx + 1) % PRIORITY_ORDER.length];
+          return { ...t, priority: next };
+        });
+        saveTasks();
+        renderTodayTasks();
+      }
+
+      function deleteTask(id) {
+        openTaskNotesIds.delete(id);
+        allTasks = allTasks.filter((t) => t.id !== id);
+        saveTasks();
+        renderTodayTasks();
+      }
+
+      function clearTodayCompleted() {
+        const todayKey = getLocalDateKey();
+        allTasks.forEach((t) => {
+          if (t.dateKey === todayKey && t.completed) {
+            openTaskNotesIds.delete(t.id);
+          }
+        });
+        allTasks = allTasks.filter((t) => !(t.dateKey === todayKey && t.completed));
+        saveTasks();
+        renderTodayTasks();
+      }
+
+      taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        addTask(taskInput.value);
+        taskInput.value = '';
+        taskInput.focus();
+      });
+
+      clearCompletedBtn.addEventListener('click', clearTodayCompleted);
+
+      // --- Geçmiş Çekmecesi ---
+      function renderHistoryDrawer() {
+        historyListContainer.innerHTML = '';
+
+        if (allTasks.length === 0) {
+          historyListContainer.innerHTML = `
+            <div class="empty-box">
+              <p class="empty-title">Kayıtlı geçmiş yok.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = new Map();
+        allTasks.forEach((task) => {
+          const key = task.dateKey || getLocalDateKey();
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(task);
+        });
+
+        const sortedDays = Array.from(groups.keys()).sort((a, b) => b.localeCompare(a));
+
+        sortedDays.forEach((dateKey) => {
+          const dayTasks = groups.get(dateKey);
+          const doneCount = dayTasks.filter((t) => t.completed).length;
+
+          const card = document.createElement('section');
+          card.className = 'history-day-card';
+
+          const head = document.createElement('div');
+          head.className = 'history-day-head';
+
+          const title = document.createElement('h3');
+          title.className = 'history-day-title';
+          title.textContent = formatTurkishDateShort(dateKey);
+
+          const stat = document.createElement('span');
+          stat.className = 'history-day-stat';
+          stat.textContent = `${doneCount}/${dayTasks.length}`;
+
+          head.appendChild(title);
+          head.appendChild(stat);
+          card.appendChild(head);
+
+          const ul = document.createElement('ul');
+          ul.className = 'history-items';
+
+          const ordered = [...dayTasks].sort((a, b) => Number(b.completed) - Number(a.completed));
+          ordered.forEach((item) => {
+            const pInfo = PRIORITIES[item.priority] || PRIORITIES.none;
+            const itemNotes = Array.isArray(item.notes) ? item.notes : [];
+
+            const li = document.createElement('li');
+            li.className = 'history-item';
+            li.style.backgroundColor = item.completed ? 'var(--done-bg)' : pInfo.bg;
+            li.style.borderColor = item.completed ? 'var(--done-border)' : pInfo.border;
+            li.style.color = item.completed ? 'var(--done-text)' : pInfo.text;
+
+            const topWrap = document.createElement('div');
+            topWrap.className = 'history-item-top';
+
+            const txt = document.createElement('span');
+            txt.className = item.completed ? 'history-text-done' : '';
+            txt.textContent = item.text;
+            topWrap.appendChild(txt);
+
+            if (item.completed) {
+              const restoreBtn = document.createElement('button');
+              restoreBtn.type = 'button';
+              restoreBtn.className = 'restore-task-btn tap-btn';
+              restoreBtn.textContent = 'Geri Al';
+              restoreBtn.addEventListener('click', () => {
+                toggleTask(item.id);
+                renderHistoryDrawer();
+              });
+              topWrap.appendChild(restoreBtn);
+            }
+
+            li.appendChild(topWrap);
+
+            if (itemNotes.length > 0) {
+              const notesBox = document.createElement('div');
+              notesBox.className = 'history-subnotes';
+              itemNotes.forEach((sn) => {
+                const line = document.createElement('div');
+                line.textContent = `• ${sn.text}`;
+                notesBox.appendChild(line);
+              });
+              li.appendChild(notesBox);
+            }
+
+            ul.appendChild(li);
+          });
+
+          card.appendChild(ul);
+          historyListContainer.appendChild(card);
+        });
+      }
+
+      function openHistoryDrawer() {
+        renderHistoryDrawer();
+        historyOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeHistoryDrawer() {
+        historyOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      openHistoryBtn.addEventListener('click', openHistoryDrawer);
+      closeHistoryBtn.addEventListener('click', closeHistoryDrawer);
+      historyBackdrop.addEventListener('click', closeHistoryDrawer);
+
+      clearOldHistoryBtn.addEventListener('click', () => {
+        const todayKey = getLocalDateKey();
+        allTasks = allTasks.filter((t) => t.dateKey === todayKey);
+        saveTasks();
+        renderHistoryDrawer();
+      });
+
+      // --- Genel Notlar Çekmecesi ---
+      function updateNotesBadge() {
+        notesCountBadge.textContent = String(scratchNotes.length);
+      }
+
+      function renderScratchNotes() {
+        updateNotesBadge();
+        scratchListContainer.innerHTML = '';
+
+        if (scratchNotes.length === 0) {
+          scratchListContainer.innerHTML = `
+            <div class="empty-box">
+              <p class="empty-title">Henüz not yok.</p>
+            </div>
+          `;
+          return;
+        }
+
+        scratchNotes.forEach((note) => {
+          const card = document.createElement('article');
+          card.className = 'scratch-card';
+
+          const body = document.createElement('p');
+          body.className = 'scratch-body';
+          body.textContent = note.text;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-task-btn tap-btn';
+          delBtn.style.width = '28px';
+          delBtn.style.height = '28px';
+          delBtn.textContent = '×';
+          delBtn.setAttribute('aria-label', 'Notu sil');
+          delBtn.addEventListener('click', () => {
+            scratchNotes = scratchNotes.filter((n) => n.id !== note.id);
+            saveScratchNotes();
+            renderScratchNotes();
+          });
+
+          card.appendChild(body);
+          card.appendChild(delBtn);
+          scratchListContainer.appendChild(card);
+        });
+      }
+
+      function openNotesDrawer() {
+        renderScratchNotes();
+        notesOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => scratchInput.focus(), 40);
+      }
+
+      function closeNotesDrawer() {
+        notesOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      openNotesBtn.addEventListener('click', openNotesDrawer);
+      closeNotesBtn.addEventListener('click', closeNotesDrawer);
+      notesBackdrop.addEventListener('click', closeNotesDrawer);
+
+      scratchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = scratchInput.value.trim();
+        if (!text) return;
+        scratchNotes.unshift({
+          id: Date.now(),
+          text
+        });
+        saveScratchNotes();
+        scratchInput.value = '';
+        renderScratchNotes();
+        scratchInput.focus();
+      });
+
+      // --- 3. Hatırlatıcı Sistemi (Notification API + Açık Sekme Zamanlayıcısı) ---
+      function saveReminderState() {
+        try {
+          localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderState));
+        } catch (err) {}
+      }
+
+      function loadReminderState() {
+        try {
+          const raw = localStorage.getItem(REMINDER_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            reminderState.enabled = Boolean(parsed.enabled);
+            reminderState.minutes = Number(parsed.minutes) || 300;
+            reminderState.nextAt = Number(parsed.nextAt) || 0;
+            return;
+          }
+        } catch (err) {}
+
+        reminderState = {
+          enabled: true,
+          minutes: 300,
+          nextAt: Date.now() + 300 * 60 * 1000
+        };
+        saveReminderState();
+      }
+
+      function requestBrowserNotifications() {
+        if (!('Notification' in window)) return;
+        if (Notification.permission === 'default') {
+          try {
+            Notification.requestPermission();
+          } catch (err) {}
+        }
+      }
+
+      function updateReminderUI() {
+        reminderIntervalSelect.value = String(reminderState.minutes);
+
+        if (reminderState.enabled) {
+          reminderToggleBtn.classList.remove('is-off');
+          reminderToggleBtn.classList.add('is-on');
+          reminderToggleBtn.setAttribute('aria-pressed', 'true');
+          reminderToggleText.textContent = '🔔 Hatırlatıcı Açık';
+          reminderIntervalSelect.disabled = false;
+          reminderNextLabel.textContent = reminderState.nextAt > 0
+            ? `Sonraki: ${formatClock(reminderState.nextAt)}`
+            : 'Aktif';
+        } else {
+          reminderToggleBtn.classList.remove('is-on');
+          reminderToggleBtn.classList.add('is-off');
+          reminderToggleBtn.setAttribute('aria-pressed', 'false');
+          reminderToggleText.textContent = '🔕 Hatırlatıcı Kapalı';
+          reminderIntervalSelect.disabled = true;
+          reminderNextLabel.textContent = 'Kapalı';
+        }
+      }
+
+      function fireReminderNow() {
+        const pending = getTodayTasks().filter((t) => !t.completed);
+        if (pending.length === 0) return;
+
+        const first = pending[0].text;
+        const message = pending.length === 1
+          ? `Unutma: "${first}"`
+          : `Bekleyen ${pending.length} işin var. İlki: "${first}"`;
+
+        showBanner(`⏰ ${message}`);
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification("Fudayl'ın Yapacakları", {
+              body: message,
+              tag: 'fudayl-hatirlatici'
+            });
+          } catch (err) {}
+        }
+      }
+
+      function scheduleNextReminder() {
+        reminderState.nextAt = Date.now() + reminderState.minutes * 60 * 1000;
+        saveReminderState();
+        updateReminderUI();
+      }
+
+      function checkReminderTick() {
+        if (!reminderState.enabled) return;
+        if (!reminderState.nextAt) {
+          scheduleNextReminder();
+          return;
+        }
+        if (Date.now() >= reminderState.nextAt) {
+          fireReminderNow();
+          scheduleNextReminder();
+        }
+      }
+
+      reminderToggleBtn.addEventListener('click', () => {
+        reminderState.enabled = !reminderState.enabled;
+        if (reminderState.enabled) {
+          requestBrowserNotifications();
+          scheduleNextReminder();
+        } else {
+          reminderState.nextAt = 0;
+          saveReminderState();
+          updateReminderUI();
+        }
+      });
+
+      reminderIntervalSelect.addEventListener('change', (e) => {
+        reminderState.minutes = Number(e.target.value) || 300;
+        if (reminderState.enabled) {
+          requestBrowserNotifications();
+          scheduleNextReminder();
+        } else {
+          saveReminderState();
+          updateReminderUI();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          renderHeaderDate();
+          renderTodayTasks();
+          checkReminderTick();
+        }
+      });
+
+      // --- Başlatma ---
+      loadTheme();
+      renderHeaderDate();
+      loadTasks();
+      loadScratchNotes();
+      loadReminderState();
+
+      setSelectedPriority('normal');
+      renderTodayTasks();
+      updateNotesBadge();
+
+      if (reminderState.enabled && !reminderState.nextAt) {
+        scheduleNextReminder();
+      } else {
+        updateReminderUI();
+        checkReminderTick();
+      }
+
+      if (tickerId) clearInterval(tickerId);
+      tickerId = setInterval(checkReminderTick, 15000);
+    })();
+  </script>
+</body>
+</html>
